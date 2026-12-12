@@ -1,268 +1,260 @@
-# QR Lost Tag
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=soft&color=0:C9D6EF,55:7FB2F0,100:2563EB&height=230&section=header&text=QR%20Lost%20Tag&fontSize=66&fontColor=0B1F4B&fontAlignY=42&desc=Tag%20it%20%C2%B7%20Scan%20it%20%C2%B7%20Get%20it%20back&descAlignY=66&descSize=20&descColor=1E3A8A" width="100%" />
+</p>
 
-### A lost item should be able to speak for its owner — without revealing the owner.
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=600&size=21&duration=2800&pause=1000&color=1D4ED8&center=true&vCenter=true&width=880&lines=Every+item+gets+its+own+QR+identity;One+scan+connects+finder+to+owner;No+phone+number.+No+email.+Just+a+message.;Lost+today.+Home+tomorrow." alt="QR Lost Tag typing banner" />
+</p>
 
-QR Lost Tag turns an ordinary object into a reachable one. Every registered item receives its own QR code. Stick that code on a bag, bottle, laptop, umbrella, or set of keys. If the item is ever lost, the person who finds it scans the code, writes a short message, and the owner receives it in a private inbox.
+<p align="center">
+  <img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" />
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
+  <img src="https://img.shields.io/badge/XAMPP-FB7A24?style=for-the-badge&logo=xampp&logoColor=white" />
+</p>
 
-No phone number printed on a sticker. No email exposed to strangers. No app for the finder to install.
+<p align="center">
+  <a href="#-the-idea"><img src="https://img.shields.io/badge/The_Idea-2563EB?style=flat-square" /></a>
+  <a href="#-journey-of-a-lost-item"><img src="https://img.shields.io/badge/Journey-0EA5E9?style=flat-square" /></a>
+  <a href="#-features"><img src="https://img.shields.io/badge/Features-7C3AED?style=flat-square" /></a>
+  <a href="#-dashboard-experience"><img src="https://img.shields.io/badge/Dashboard-EC4899?style=flat-square" /></a>
+  <a href="#-technology"><img src="https://img.shields.io/badge/Technology-F59E0B?style=flat-square" /></a>
+  <a href="#-getting-started"><img src="https://img.shields.io/badge/Getting_Started-16A34A?style=flat-square" /></a>
+  <a href="#-developer"><img src="https://img.shields.io/badge/Developer-0B1F4B?style=flat-square" /></a>
+</p>
 
-> **The idea in one line:** the QR code knows the item, the system knows the owner, and the finder knows neither — yet the message still arrives.
+<p align="center">🔳 &nbsp;⬜&nbsp; 🔳 &nbsp;⬜&nbsp; 🔳 &nbsp;⬜&nbsp; 🔳 &nbsp;⬜&nbsp; 🔳</p>
 
----
+## 💡 The Idea
 
-## Contents
+**QR Lost Tag** gives every valuable item a voice of its own.
 
-- [Why QR Lost Tag](#why-qr-lost-tag)
-- [The Journey of a Lost Item](#the-journey-of-a-lost-item)
-- [What the Owner Gets](#what-the-owner-gets)
-- [What the Finder Sees](#what-the-finder-sees)
-- [Inside the Application](#inside-the-application)
-- [Technology](#technology)
-- [Database Design](#database-design)
-- [Run It Locally](#run-it-locally)
-- [Scanning From a Phone](#scanning-from-a-phone)
-- [Project Layout](#project-layout)
-- [Security](#security)
-- [Project Document](#project-document)
-- [Developer](#developer)
+Register an item, print its unique QR sticker, and attach it to a bag, bottle, laptop, umbrella, or set of keys. If that item is ever lost, the finder simply scans the sticker with a phone camera and sends a message. The owner receives it in a private inbox — **without the finder's ever seeing a phone number or email address**.
 
----
+> [!NOTE]
+> The QR code knows the **item**. The system knows the **owner**. The finder knows **neither** — yet the message still arrives.
 
-## Why QR Lost Tag
+<table align="center">
+  <tr>
+    <td align="center" width="210">🏷️<br><b>TAG</b><br><sub>Unique QR identity<br>for every item</sub></td>
+    <td align="center" width="210">📱<br><b>SCAN</b><br><sub>Any phone camera<br>no app needed</sub></td>
+    <td align="center" width="210">💬<br><b>MESSAGE</b><br><sub>Anonymous finder<br>to owner</sub></td>
+    <td align="center" width="210">🎉<br><b>REUNITE</b><br><sub>The item finds<br>its way home</sub></td>
+  </tr>
+</table>
 
-Writing a phone number on your belongings works — until anyone can read it. QR Lost Tag replaces that exposed number with a private bridge:
+<p align="center">🔳 &nbsp;⬜&nbsp; 🔳 &nbsp;⬜&nbsp; 🔳 &nbsp;⬜&nbsp; 🔳 &nbsp;⬜&nbsp; 🔳</p>
 
-| Traditional label | QR Lost Tag |
-| --- | --- |
-| Phone number visible to everyone | Only a QR code is visible |
-| Finder must call or text directly | Finder sends a message through the web page |
-| One label works for one contact | Every item has its own unique code |
-| No record of who tried to reach you | Every message is stored in the owner's inbox |
-| Changing your number means new labels | The sticker keeps working; the account stays the same |
+## 🧭 Journey of a Lost Item
 
-Privacy is not a setting in this project. It is the design.
+```mermaid
+flowchart LR
+    A([🎒 Owner adds<br/>an item]):::owner --> B[🔳 Unique QR code<br/>is generated]:::qr
+    B --> C[🖨️ Sticker printed<br/>& attached]:::qr
+    C --> D([🔍 Item is lost<br/>& found]):::finder
+    D --> E[📱 Finder scans<br/>the QR sticker]:::finder
+    E --> F[🌐 Public scan page<br/>opens instantly]:::page
+    F --> G[✉️ Anonymous message<br/>is sent]:::msg
+    G --> H[(🗄️ MySQL stores<br/>the message)]:::db
+    H --> I[📥 Owner inbox<br/>live unread badge]:::page
+    I --> J([🏠 Item returns<br/>home]):::owner
 
----
-
-## The Journey of a Lost Item
-
-```text
-  OWNER                          ITEM                         FINDER
-  ─────                          ────                         ──────
-  Registers an item   ───►   Receives a unique
-                             QR code sticker
-                             Sticker is attached
-                             to the item
-                                                              Item is found
-                                                              QR code is scanned
-                                                              with a phone camera
-  Message appears     ◄───   Anonymous message   ◄───   Finder writes a message
-  in the inbox               saved to MySQL             on the public scan page
-  Owner replies and
-  the item comes home
+    classDef owner fill:#DBEAFE,stroke:#2563EB,color:#0B1F4B,stroke-width:2px
+    classDef qr fill:#EFF6FF,stroke:#60A5FA,color:#1E3A8A,stroke-width:2px
+    classDef finder fill:#FEF3C7,stroke:#F59E0B,color:#78350F,stroke-width:2px
+    classDef page fill:#E0F2FE,stroke:#0EA5E9,color:#0C4A6E,stroke-width:2px
+    classDef msg fill:#FCE7F3,stroke:#EC4899,color:#831843,stroke-width:2px
+    classDef db fill:#DCFCE7,stroke:#16A34A,color:#14532D,stroke-width:2px
 ```
 
-1. **Tag** — The owner adds an item and the system generates a unique QR code for it.
-2. **Stick** — The owner prints the QR sticker and attaches it to the item.
-3. **Lose** — The item is misplaced somewhere in the real world.
-4. **Scan** — A finder points a phone camera at the sticker. A friendly public page opens.
-5. **Message** — The finder describes where the item is and how to return it.
-6. **Reunite** — The owner sees the message in the inbox, with a live unread badge, and arranges the return.
+<p align="center">🔳 &nbsp;⬜&nbsp; 🔳 &nbsp;⬜&nbsp; 🔳 &nbsp;⬜&nbsp; 🔳 &nbsp;⬜&nbsp; 🔳</p>
 
----
+## ✨ Features
 
-## What the Owner Gets
+<table>
+  <tr>
+    <td width="50%" valign="top">
 
-- **A modern SaaS-style dashboard** in a pale-blue theme — greeting hero card, notifications column, colourful statistic cards, and charts for items and recent activity.
-- **Item management** — add items with name, category, and description; view each item's QR card; copy its scan link; print its sticker; or delete it safely with confirmation.
-- **A private inbox** — finder messages with unread highlighting, filtering by item, and a header badge that updates live when a new message arrives.
-- **Search everywhere** — the top search bar filters item cards, inbox messages, and activity rows as you type.
-- **An animated QR mascot** that gives the product its personality: a scan-line animation on the login page, popping QR blocks on the dashboard, and a gentle float-and-blink in the message page.
-- **A localhost safety warning** — if QR codes would contain `localhost` (which a phone cannot open), the dashboard warns the owner before printing.
+### 🏷️ For the Owner
 
-## What the Finder Sees
+- 🔐 Register & login with hashed passwords
+- 🎒 Add items with name, category & description
+- 🔳 Unique QR code generated for every item
+- 🖨️ Print-ready QR sticker page
+- 🔗 One-tap copy of the scan link
+- 🗑️ Safe delete with confirmation
 
-- A clean, mobile-friendly page that opens straight from the phone camera — no login, no installation.
-- The item's name, so the finder knows the code worked.
-- A simple form: their name, a contact detail, and a message for the owner.
-- Nothing about the owner. Ever.
+   </td>
+   <td width="50%" valign="top">
 
----
+### 📱 For the Finder
 
-## Inside the Application
+- 📷 Scan with any phone camera
+- 🚀 Public page opens instantly — no login
+- 🙈 Owner's contact details stay hidden
+- ✉️ Simple message form with contact info
+- 📲 Fully mobile-friendly layout
 
-| File | Purpose |
+   </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+
+### 📊 Dashboard & Inbox
+
+- 🎨 Pale-blue SaaS dashboard with stat cards
+- 📈 Charts for items & last-7-days activity
+- 🔔 Notifications column + live unread badge
+- 📥 Inbox with unread highlight & item filters
+- 🔎 Instant search across items & messages
+
+   </td>
+   <td width="50%" valign="top">
+
+### 🛡️ Privacy & Safety
+
+- 🙊 Phone and email never shown to finders
+- 🔑 Hashed passwords & protected sessions
+- ✅ CSRF protection on important forms
+- 🧱 Prepared statements against SQL injection
+- ⚠️ Localhost warning before printing stickers
+
+   </td>
+  </tr>
+</table>
+
+<p align="center">🔳 &nbsp;⬜&nbsp; 🔳 &nbsp;⬜&nbsp; 🔳 &nbsp;⬜&nbsp; 🔳 &nbsp;⬜&nbsp; 🔳</p>
+
+## 🎨 Dashboard Experience
+
+The interface follows a modern SaaS design language built around the QR theme:
+
+| Element | Experience |
 | --- | --- |
-| `index.php` | Entry point that routes visitors to login or dashboard |
-| `register.php` / `login.php` / `logout.php` | Account creation and secure session handling |
-| `dashboard.php` | SaaS dashboard with statistics, charts, notifications, and item QR cards |
-| `add_item.php` | Item registration with automatic unique QR code generation |
-| `sticker.php` | Print-ready QR sticker for the physical item |
-| `scan.php` | Public page a finder reaches by scanning the sticker |
-| `inbox.php` | Owner's finder-message inbox with filters and unread state |
-| `delete_item.php` | CSRF-protected item deletion |
-| `api/unread_count.php` | Live unread-message count for the header badge |
-| `config/db.php` | Database connection and automatic site-address detection |
-| `includes/auth.php` | Session guard, CSRF tokens, and output escaping |
-| `includes/header.php` / `footer.php` | Shared SaaS layout, sidebar, and top bar |
-| `includes/qr-mascot.php` | The animated QR mascot used across pages |
-| `assets/css/style.css` | The complete pale-blue SaaS theme |
+| 🌊 **Pale-blue canvas** | Soft blue background with a large rounded dashboard panel |
+| 🧭 **Slim icon sidebar** | Clean white navigation, just like a real SaaS product |
+| 👋 **Greeting hero card** | “Hi, owner! What are we doing today?” with quick actions |
+| 🤖 **Animated QR mascot** | Scan-line on login · QR blocks pop on dashboard · float & blink in messages |
+| 🃏 **Colourful stat cards** | Items, messages, unread, and weekly activity at a glance |
+| 🔔 **Notifications** | Latest finder messages beside the hero card |
 
----
+<p align="center">🔳 &nbsp;⬜&nbsp; 🔳 &nbsp;⬜&nbsp; 🔳 &nbsp;⬜&nbsp; 🔳 &nbsp;⬜&nbsp; 🔳</p>
 
-## Technology
+## 🧩 Pages at a Glance
 
-- **PHP** — server-side logic with PDO prepared statements
-- **MySQL** — relational storage, managed through MySQL Query Browser or phpMyAdmin
-- **HTML & CSS** — hand-built SaaS interface, no heavy framework
-- **JavaScript** — live unread badge, instant search filtering, and chart rendering
-- **Chart.js** — dashboard activity and category charts
-- **Bootstrap Icons** — interface iconography
-- **QR image API** — generates the scannable QR image for each item
-- **XAMPP** — Apache and MySQL for local development
+| Page | Who | Purpose |
+| --- | --- | --- |
+| 🔐 `login.php` · `register.php` | Owner | Secure account access |
+| 📊 `dashboard.php` | Owner | Stats, charts, notifications & item QR cards |
+| ➕ `add_item.php` | Owner | Register an item & generate its QR code |
+| 🖨️ `sticker.php` | Owner | Print the QR sticker |
+| 📥 `inbox.php` | Owner | Read finder messages |
+| 📱 `scan.php` | Finder | Public page opened by scanning |
+| 🔔 `api/unread_count.php` | System | Live unread badge |
 
----
+<p align="center">🔳 &nbsp;⬜&nbsp; 🔳 &nbsp;⬜&nbsp; 🔳 &nbsp;⬜&nbsp; 🔳 &nbsp;⬜&nbsp; 🔳</p>
 
-## Database Design
+## 🛠️ Technology
 
-Three tables carry the whole system:
+| Layer | Built With |
+| --- | --- |
+| 🎨 **Frontend** | HTML · CSS · JavaScript · Bootstrap Icons · Chart.js |
+| ⚙️ **Backend** | PHP with PDO prepared statements |
+| 🗄️ **Database** | MySQL — MySQL Query Browser / phpMyAdmin |
+| 🔳 **QR Generation** | QR image API with unique per-item codes |
+| 🖥️ **Local Server** | XAMPP — Apache + MySQL |
+| 🖌️ **Design** | Pale-blue SaaS theme · animated QR mascot |
+
+## 🗂️ Data Model
 
 ```text
-users
-  id · name · email (unique) · password (hashed) · created_at
-
-items
-  id · user_id → users.id · item_name · category · description
-  qr_code (unique) · created_at
-
-messages
-  id · item_id → items.id · finder_name · finder_contact
-  message · is_read · created_at
+users       →  id · name · email · password (hashed) · created_at
+items       →  id · user_id · item_name · category · description · qr_code (unique)
+messages    →  id · item_id · finder_name · finder_contact · message · is_read
 ```
 
-An owner can tag many items. An item can receive many finder messages. The `qr_code` value is the only thing printed on the sticker, and it reveals nothing about the owner.
+One owner tags many items. Every item can receive many finder messages. The sticker carries only the unique `qr_code` — nothing personal.
 
-The full schema lives in [`sql/database.sql`](sql/database.sql).
+<p align="center">🔳 &nbsp;⬜&nbsp; 🔳 &nbsp;⬜&nbsp; 🔳 &nbsp;⬜&nbsp; 🔳 &nbsp;⬜&nbsp; 🔳</p>
 
----
+## 🚀 Getting Started
 
-## Run It Locally
+**1 · Clone the project**
 
-**Requirements:** XAMPP with Apache and MySQL.
+```bash
+git clone https://github.com/Subhashini-Anbalagan/qr_lost_tag.git
+```
 
-1. Clone the repository:
+**2 · Place it in XAMPP**
 
-   ```bash
-   git clone https://github.com/Subhashini-Anbalagan/qr_lost_tag.git
-   ```
+```text
+C:\xampp\htdocs\qr\qr_lost_tag
+```
 
-2. Place the project inside the XAMPP `htdocs` folder, for example:
+**3 · Start Apache and MySQL** from the XAMPP Control Panel.
 
-   ```text
-   C:\xampp\htdocs\qr\qr_lost_tag
-   ```
+**4 · Create the database** — run [`sql/database.sql`](sql/database.sql) in MySQL Query Browser or phpMyAdmin for a fresh setup. Update `config/db.php` if your MySQL settings differ from the XAMPP defaults.
 
-3. Start **Apache** and **MySQL** from the XAMPP Control Panel.
+**5 · Open the app**
 
-4. For a fresh database, run [`sql/database.sql`](sql/database.sql) in MySQL Query Browser or phpMyAdmin.
+```text
+http://localhost/qr/qr_lost_tag/
+```
 
-5. If your MySQL database name, user, or password differs from the XAMPP defaults, update `config/db.php`.
+Register, add your first item, and print its QR sticker. 🏷️
 
-6. Open the application:
+> [!IMPORTANT]
+> **Scanning from a phone:** connect the PC and phone to the same Wi-Fi, find the PC IPv4 address with `ipconfig`, and open the dashboard through that address — for example `http://192.168.1.5/qr/qr_lost_tag/`. The site address is detected automatically, so QR codes printed from that page scan perfectly from any phone.
 
-   ```text
-   http://localhost/qr/qr_lost_tag/
-   ```
+<p align="center">🔳 &nbsp;⬜&nbsp; 🔳 &nbsp;⬜&nbsp; 🔳 &nbsp;⬜&nbsp; 🔳 &nbsp;⬜&nbsp; 🔳</p>
 
-7. Register an account, add your first item, and print its QR sticker.
-
----
-
-## Scanning From a Phone
-
-A QR code can only open an address the phone can reach, so `localhost` codes will not work on a phone. The project handles this automatically:
-
-1. Connect the computer and the phone to the **same Wi-Fi network**.
-2. Find the computer's IPv4 address with `ipconfig`.
-3. Open the dashboard using that address, keeping the full project path:
-
-   ```text
-   http://192.168.1.5/qr/qr_lost_tag/
-   ```
-
-4. Print or scan the QR codes from that page. The site address is detected automatically — no code changes needed when the address changes.
-
-If the dashboard is opened through `localhost`, it shows a warning before you print stickers that a phone could not open.
-
----
-
-## Project Layout
+## 📁 Project Structure
 
 ```text
 qr_lost_tag/
-├── api/
-│   └── unread_count.php
-├── assets/
-│   ├── css/
-│   │   └── style.css
-│   └── img/
-│       ├── favicon.png
-│       ├── logo.png
-│       ├── logo-full.png
-│       └── logo.svg
-├── config/
-│   └── db.php
-├── docs/
-│   └── QR_Lost_Tag_Project_Document_v4.docx
-├── includes/
-│   ├── auth.php
-│   ├── footer.php
-│   ├── header.php
-│   ├── logo.php
-│   └── qr-mascot.php
-├── sql/
-│   └── database.sql
-├── add_item.php
-├── dashboard.php
-├── delete_item.php
-├── inbox.php
-├── index.php
-├── login.php
-├── logout.php
-├── register.php
-├── scan.php
-├── sticker.php
+├── api/          → live unread-count endpoint
+├── assets/       → SaaS theme CSS, logo & favicon
+├── config/       → database + automatic site address
+├── docs/         → full project document (v4)
+├── includes/     → auth, layout, logo & QR mascot
+├── sql/          → database schema
+├── *.php         → dashboard, scan, inbox, sticker & auth pages
 └── README.md
 ```
 
----
+📄 Complete setup steps, database design, and full source code: [Project Document v4](docs/QR_Lost_Tag_Project_Document_v4.docx)
 
-## Security
+## 🔐 Security
 
-- Passwords are stored only as secure hashes.
-- All database queries use PDO prepared statements, preventing SQL injection.
-- Output is escaped before display, preventing cross-site scripting.
-- Login, registration, item creation, and deletion forms are CSRF-protected; deletion requires a POST request with confirmation.
-- Sessions use HttpOnly and SameSite cookies, and logout fully clears the session.
-- QR code generation retries automatically if a generated code ever collides with an existing one.
-- The owner's email and phone number are never rendered on the public scan page.
+<p align="center">
+  <img src="https://img.shields.io/badge/Passwords-Hashed-2563EB?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/SQL-Prepared_Statements-0EA5E9?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Forms-CSRF_Protected-7C3AED?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Owner_Contact-Never_Shown-16A34A?style=for-the-badge" />
+</p>
 
-> The bundled database settings are XAMPP development defaults. Before deploying to a public server, set a real database password and review `config/db.php`.
+Sessions use HttpOnly + SameSite cookies, output is escaped against XSS, QR generation retries on the rare code collision, and deletion requires a confirmed POST request. The bundled database settings are XAMPP development defaults — set a real password before any public deployment.
 
----
+<p align="center">🔳 &nbsp;⬜&nbsp; 🔳 &nbsp;⬜&nbsp; 🔳 &nbsp;⬜&nbsp; 🔳 &nbsp;⬜&nbsp; 🔳</p>
 
-## Project Document
+## 👩‍💻 Developer
 
-The complete project document — setup steps, database design, and full source code — is available at [`docs/QR_Lost_Tag_Project_Document_v4.docx`](docs/QR_Lost_Tag_Project_Document_v4.docx).
+<table align="center">
+  <tr>
+    <td align="center">
+      <b>A. Subhashini</b><br>
+      🎓 M.Sc. Information Technology<br>
+      🔗 <a href="https://github.com/Subhashini-Anbalagan">github.com/Subhashini-Anbalagan</a>
+    </td>
+  </tr>
+</table>
 
----
+<p align="center">
+  <b>⭐ Tag it today, so it can find its way back tomorrow. 🏷️</b>
+</p>
 
-## Developer
-
-**A. Subhashini**
-M.Sc. Information Technology
-GitHub: [Subhashini-Anbalagan](https://github.com/Subhashini-Anbalagan)
-
----
-
-*Tag it today, so it can find its way back tomorrow.*
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2563EB,55:7FB2F0,100:C9D6EF&height=110&section=footer" width="100%" />
+</p>
