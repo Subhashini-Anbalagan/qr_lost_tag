@@ -50,6 +50,40 @@ $pageSub   = 'Hello, ' . $_SESSION['user_name'] . '. Here is your tag activity.'
 $active    = 'dashboard';
 include 'includes/header.php';
 ?>
+<?php if (in_array(parse_url(BASE_URL, PHP_URL_HOST), ['localhost', '127.0.0.1'], true)): ?>
+<div class="alert error localhost-qr-warning"><i class="bi bi-phone"></i> These QR codes use <b>localhost</b>, so a phone cannot open them. Open this dashboard using your PC IPv4 address (same path after the IP), then print/scan the QR.</div>
+<?php endif; ?>
+
+
+<div class="hero-row">
+  <section class="card hero-card">
+    <div>
+      <h2>Hi, <?= e($_SESSION['user_name']) ?>!</h2>
+      <p>What are we doing today?</p>
+      <div class="quick-links">
+        <a class="q1" href="add_item.php"><i class="bi bi-qr-code"></i> Add QR Tag</a>
+        <a class="q2" href="inbox.php"><i class="bi bi-chat-dots"></i> Check Inbox</a>
+        <a class="q3" href="#my-items"><i class="bi bi-tags"></i> Manage Items</a>
+        <a class="q4" href="dashboard.php"><i class="bi bi-graph-up"></i> View Activity</a>
+      </div>
+    </div>
+    <?php $mascotAnimation = 'pop'; include 'includes/qr-mascot.php'; ?>
+  </section>
+  <aside>
+    <div class="notif-head"><h3><i class="bi bi-bell"></i> Notifications</h3><a href="inbox.php">See all</a></div>
+    <div class="notif-list">
+      <?php if (!$recent): ?>
+        <div class="notif-card"><span class="nic"><i class="bi bi-qr-code"></i></span><span>No finder messages yet.<small>Messages will appear here when someone scans your tag.</small></span></div>
+        <div class="notif-card"><span class="nic"><i class="bi bi-tags"></i></span><span>You have <?= $totalItems ?> tagged item(s).<small>Add a tag to protect another item.</small></span></div>
+        <div class="notif-card"><span class="nic"><i class="bi bi-shield-lock"></i></span><span>Your contact details stay private.<small>Finders can message you without seeing your number.</small></span></div>
+      <?php else: ?>
+        <?php foreach (array_slice($recent, 0, 3) as $r): ?>
+          <a class="notif-card" href="inbox.php"><span class="nic"><i class="bi bi-chat-dots"></i></span><span><strong><?= e($r['item_name']) ?></strong> — <?= e($r['finder_message']) ?><small><?= e(time_ago($r['sent_at'])) ?><?= !$r['is_read'] ? ' · New' : '' ?></small></span></a>
+        <?php endforeach; ?>
+      <?php endif; ?>
+    </div>
+  </aside>
+</div>
 
 <div class="stats">
   <div class="card stat"><div class="ic a"><i class="bi bi-tags-fill"></i></div>
@@ -95,7 +129,7 @@ include 'includes/header.php';
   <?php endforeach; ?>
 </div>
 
-<div class="sec-title"><i class="bi bi-tags"></i> My Items</div>
+<div class="sec-title" id="my-items"><i class="bi bi-tags"></i> My Items</div>
 <?php if (!$items): ?>
   <div class="card empty"><i class="bi bi-qr-code"></i>No items yet.<br><br>
     <a class="btn btn-primary" href="add_item.php"><i class="bi bi-plus-lg"></i> Add your first item</a></div>
@@ -103,7 +137,7 @@ include 'includes/header.php';
 <div class="grid">
 <?php foreach ($items as $it):
     $scanUrl = BASE_URL . '/scan.php?code=' . $it['unique_code'];
-    $qrImg   = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&color=1e1b4b&bgcolor=ffffff&data=' . urlencode($scanUrl);
+    $qrImg   = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&color=1d2a44&bgcolor=ffffff&data=' . urlencode($scanUrl);
 ?>
   <div class="card item">
     <h3><?= e($it['item_name']) ?></h3>
@@ -115,9 +149,8 @@ include 'includes/header.php';
     </div>
     <div class="actions">
       <a class="btn btn-sm" target="_blank" href="sticker.php?id=<?= (int)$it['id'] ?>"><i class="bi bi-printer"></i> Sticker</a>
-      <button class="btn btn-sm" type="button" onclick="copyLink(this, '<?= e($scanUrl) ?>')"><i class="bi bi-link-45deg"></i> Copy</button>
-      <a class="btn btn-sm btn-danger" href="delete_item.php?id=<?= (int)$it['id'] ?>"
-         onclick="return confirm('Delete this item and its messages?');"><i class="bi bi-trash"></i></a>
+      <button class="btn btn-sm" type="button" onclick="copyLink(this, <?= e(json_encode($scanUrl, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP)) ?>)"><i class="bi bi-link-45deg"></i> Copy</button>
+      <form class="inline-form" method="post" action="delete_item.php" onsubmit="return confirm('Delete this item and its messages?');"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$it['id'] ?>"><button class="btn btn-sm btn-danger" type="submit" title="Delete"><i class="bi bi-trash"></i></button></form>
     </div>
   </div>
 <?php endforeach; ?>
@@ -134,27 +167,27 @@ function copyLink(btn, url) {
 }
 
 Chart.defaults.font.family = 'Inter, Arial, sans-serif';
-Chart.defaults.color = '#64748b';
+Chart.defaults.color = '#7b879c';
 
 var lc = document.getElementById('lineChart').getContext('2d');
 var g = lc.createLinearGradient(0, 0, 0, 260);
-g.addColorStop(0, 'rgba(99,102,241,.35)');
-g.addColorStop(1, 'rgba(99,102,241,0)');
+g.addColorStop(0, 'rgba(53,99,216,.28)');
+g.addColorStop(1, 'rgba(53,99,216,0)');
 new Chart(lc, {
   type: 'line',
   data: {
     labels: <?= json_encode($dayLabels) ?>,
     datasets: [{
       label: 'Messages', data: <?= json_encode($dayValues) ?>,
-      borderColor: '#4f46e5', backgroundColor: g, fill: true, tension: .4, borderWidth: 3,
-      pointBackgroundColor: '#fff', pointBorderColor: '#4f46e5', pointBorderWidth: 3, pointRadius: 5
+      borderColor: '#3563d8', backgroundColor: g, fill: true, tension: .4, borderWidth: 3,
+      pointBackgroundColor: '#fff', pointBorderColor: '#3563d8', pointBorderWidth: 3, pointRadius: 5
     }]
   },
   options: {
     maintainAspectRatio: false,
     plugins: { legend: { display: false } },
     scales: {
-      y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#eef0f7' }, border: { display: false } },
+      y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#e7edf7' }, border: { display: false } },
       x: { grid: { display: false }, border: { display: false } }
     }
   }
@@ -166,7 +199,7 @@ new Chart(document.getElementById('pieChart'), {
   data: {
     labels: <?= json_encode($pieLabels) ?>,
     datasets: [{ data: <?= json_encode($pieValues) ?>,
-      backgroundColor: ['#6366f1', '#06b6d4', '#f43f5e', '#f59e0b', '#10b981', '#8b5cf6', '#ec4899'],
+      backgroundColor: ['#3563d8', '#f5b301', '#ef476f', '#35b558', '#7aa2ff', '#ffb3c6', '#8fd6a4'],
       borderWidth: 3, borderColor: '#fff' }]
   },
   options: { maintainAspectRatio: false, cutout: '65%',

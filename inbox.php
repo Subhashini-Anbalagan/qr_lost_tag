@@ -19,6 +19,19 @@ $pageSub   = count($messages) . ' message(s) from finders';
 $active    = 'inbox';
 include 'includes/header.php';
 ?>
+<section class="card inbox-hero">
+  <div class="inbox-hero-mascot"><?php $mascotAnimation = 'float'; include 'includes/qr-mascot.php'; ?></div>
+  <div>
+    <h2>Messages from finders</h2>
+    <p>When someone scans your QR tag, their message will appear here. Your contact details stay private.</p>
+    <div class="pills" style="justify-content:flex-start;margin:12px 0 0">
+      <span class="pill"><i class="bi bi-chat-dots"></i> <?= count($messages) ?> total</span>
+      <span class="pill red"><?= count(array_filter($messages, function ($m) { return !$m['is_read']; })) ?> new</span>
+    </div>
+  </div>
+  <div class="inbox-bell"><i class="bi bi-bell-fill"></i></div>
+</section>
+
 <?php if (!$messages): ?>
   <div class="card empty"><i class="bi bi-inbox"></i>No messages yet.<br>When someone scans your tag, their message appears here instantly.</div>
 <?php else: ?>

@@ -1,4 +1,6 @@
-.vscode/
+.env
 *.log
+.DS_Store
 Thumbs.db
-config/db.live.php
+vendor/
+node_modules/

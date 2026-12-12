@@ -10,7 +10,7 @@ $it = $q->fetch();
 if (!$it) { header('Location: dashboard.php'); exit; }
 
 $scanUrl = BASE_URL . '/scan.php?code=' . $it['unique_code'];
-$qrImg   = 'https://api.qrserver.com/v1/create-qr-code/?size=400x400&color=1e1b4b&bgcolor=ffffff&data=' . urlencode($scanUrl);
+$qrImg   = 'https://api.qrserver.com/v1/create-qr-code/?size=400x400&color=1d2a44&bgcolor=ffffff&data=' . urlencode($scanUrl);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -19,13 +19,14 @@ $qrImg   = 'https://api.qrserver.com/v1/create-qr-code/?size=400x400&color=1e1b4
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sticker | QR Lost Tag</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 <div class="sticker-page">
   <div>
     <div class="sticker">
-      <div class="hd"><i class="bi bi-qr-code-scan"></i> FOUND ME? SCAN ME</div>
+      <div class="hd"><img class="sticker-logo" src="assets/img/logo.svg" alt=""> FOUND ME? SCAN ME</div>
       <div class="bd">
         <img src="<?= e($qrImg) ?>" alt="QR">
         <h2><?= e($it['item_name']) ?></h2>
