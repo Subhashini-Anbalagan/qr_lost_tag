@@ -18,13 +18,6 @@ The owner registers an item and generates a unique QR code. Anyone who finds the
 - Automatic site-address detection for localhost and Wi-Fi phone scanning
 - Prepared statements, escaped output and CSRF protection
 
-## Screenshots
-
-![Dashboard](docs/screenshots/dashboard.png)
-
-![Login](docs/screenshots/login.png)
-
-![Inbox](docs/screenshots/inbox.png)
 
 ## Technologies
 
