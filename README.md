@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=venom&color=0:DBEAFE,50:60A5FA,100:2563EB&height=240&section=header&text=QR%20Lost%20Tag&fontSize=64&fontColor=0B1F4B&fontAlignY=38&desc=Lost%20It%3F%20Scan%20It.%20Get%20It%20Back%20%E2%80%94%20Privately&descAlignY=62&descSize=18&descColor=1E3A8A" width="100%" />
+  <img src="docs/readme-banner.svg" width="100%" alt="QR Lost Tag animated scan frame banner" />
 </p>
 
 <p align="center">
